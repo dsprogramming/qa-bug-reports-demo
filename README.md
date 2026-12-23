@@ -125,7 +125,7 @@ The app closes.
 | Значення окремого бага | Перекривають спільні; лейбли й виконавці додаються |
 | Коментарі `<!-- … -->` і текст до першого блоку | Не публікуються |
 
-Усі ключі з поясненнями — у [посібнику для QA](https://github.com/dsprogramming/mobile-team-handbook/blob/main/process/qa-bug-reports.md#7-формат-файлу).
+Усі ключі з поясненнями — у [посібнику для QA](https://github.com/dsprogramming/mobile-team-handbook/blob/main/docs/process/qa-bug-reports.uk.md#7-формат-файлу).
 
 ---
 
@@ -187,14 +187,14 @@ git clone https://github.com/dsprogramming/mobile-team-handbook.git ~/handbook
 
 ### 3. Репозиторій з формою бага
 
-Створіть репозиторій і покладіть у нього форму з довідника `templates/ISSUE_TEMPLATE/bug.yml` як `.github/ISSUE_TEMPLATE/bug.yml`, як у цьому репозиторії.
+Створіть репозиторій і покладіть у нього форму з довідника `docs/templates/ISSUE_TEMPLATE/bug.yml` як `.github/ISSUE_TEMPLATE/bug.yml`, як у цьому репозиторії.
 
 ```bash
 gh repo create <login>/qa-demo --private --clone
 ```
 
 ```bash
-mkdir -p qa-demo/.github/ISSUE_TEMPLATE && cp ~/handbook/templates/ISSUE_TEMPLATE/bug.yml qa-demo/.github/ISSUE_TEMPLATE/
+mkdir -p qa-demo/.github/ISSUE_TEMPLATE && cp ~/handbook/docs/templates/ISSUE_TEMPLATE/bug.yml qa-demo/.github/ISSUE_TEMPLATE/
 ```
 
 ```bash
@@ -216,7 +216,7 @@ gh project link <номер> --owner <login> --repo <login>/qa-demo
 
 ### 5. Файл з багами
 
-Візьміть [regression-2.3.0.md](bug-files/regression-2.3.0.md) з цього репозиторію або порожній [шаблон](https://github.com/dsprogramming/mobile-team-handbook/blob/main/templates/bug-report.md) з довідника.
+Візьміть [regression-2.3.0.md](bug-files/regression-2.3.0.md) з цього репозиторію або порожній [шаблон](https://github.com/dsprogramming/mobile-team-handbook/blob/main/docs/templates/bug-report.md) з довідника.
 
 ### 6. Перевірка: нічого не створюється
 
@@ -274,7 +274,7 @@ python3 ~/handbook/tools/board/create_issues.py --file sub-issue-bug.md --repo <
 
 | Що | Чому | Як зроблено тут |
 |---|---|---|
-| **Вкладення файлів** (скриншоти, відео) | У GitHub немає API для завантаження вкладень в issue | Локальний скриншот у [#3](https://github.com/dsprogramming/qa-bug-reports-demo/issues/3) скрипт замінив позначкою і вніс у список «вкласти вручну»; файл [promo-field.png](bug-files/screens/promo-field.png) перетягнуто в коментар у браузері |
+| **Вкладення файлів** (скриншоти, відео) | У GitHub немає API для завантаження вкладень в issue | Локальний скриншот у [#3](https://github.com/dsprogramming/qa-bug-reports-demo/issues/3) скрипт замінив позначкою і вніс у список «вкласти вручну»; після запуску позначку прибрано, а файл [promo-field.png](bug-files/screens/promo-field.png) перетягнуто на її місце, редагуючи опис issue в браузері |
 | **Зовнішні картинки** | Працюють, якщо посилання веде на сам файл і відкривається без входу | Скриншот у [#1](https://github.com/dsprogramming/qa-bug-reports-demo/issues/1) — публічне пряме посилання; посилання «Поділитися» з Google Drive чи Dropbox скрипт позначає попередженням |
 | **Автоматизації борди** (Auto-add, «Pull request merged → In TestFlight») | Workflows борди налаштовуються лише в браузері | Скрипт ставить issues на борду сам через `--project`, тож без Auto-add вони теж там |
 | **Priority і Effort** | Їх ставить тімлід під час розбору; QA ставить лише серйозність | Не заповнюються навмисно |
@@ -303,10 +303,10 @@ qa-bug-reports-demo/
 
 | Що | Де |
 |---|---|
-| Посібник для QA: поля баг-репорту, назви, серйозність, скриншоти, формат файлу, помилки, чекліст | [process/qa-bug-reports.md](https://github.com/dsprogramming/mobile-team-handbook/blob/main/process/qa-bug-reports.md) |
+| Посібник для QA: поля баг-репорту, назви, серйозність, скриншоти, формат файлу, помилки, чекліст | [docs/process/qa-bug-reports.uk.md](https://github.com/dsprogramming/mobile-team-handbook/blob/main/docs/process/qa-bug-reports.uk.md) |
 | Скрипт, який заводить issues з файлу | [tools/board/create_issues.py](https://github.com/dsprogramming/mobile-team-handbook/blob/main/tools/board/create_issues.py) |
 | Скрипт, який створює борду | [tools/board/create_board.py](https://github.com/dsprogramming/mobile-team-handbook/blob/main/tools/board/create_board.py) |
-| Опис усіх скриптів для борди | [tools/board/README.md](https://github.com/dsprogramming/mobile-team-handbook/blob/main/tools/board/README.md) |
-| Форма бага | [templates/ISSUE_TEMPLATE/bug.yml](https://github.com/dsprogramming/mobile-team-handbook/blob/main/templates/ISSUE_TEMPLATE/bug.yml) |
-| Порожній шаблон файлу для QA | [templates/bug-report.md](https://github.com/dsprogramming/mobile-team-handbook/blob/main/templates/bug-report.md) |
-| Процес борди й інструкція для QA | [process/board-and-workflow.md](https://github.com/dsprogramming/mobile-team-handbook/blob/main/process/board-and-workflow.md) |
+| Опис усіх скриптів для борди | [tools/board/README.uk.md](https://github.com/dsprogramming/mobile-team-handbook/blob/main/tools/board/README.uk.md) |
+| Форма бага | [docs/templates/ISSUE_TEMPLATE/bug.yml](https://github.com/dsprogramming/mobile-team-handbook/blob/main/docs/templates/ISSUE_TEMPLATE/bug.yml) |
+| Порожній шаблон файлу для QA | [docs/templates/bug-report.md](https://github.com/dsprogramming/mobile-team-handbook/blob/main/docs/templates/bug-report.md) |
+| Процес борди й інструкція для QA | [docs/process/board-and-workflow.uk.md](https://github.com/dsprogramming/mobile-team-handbook/blob/main/docs/process/board-and-workflow.uk.md) |
